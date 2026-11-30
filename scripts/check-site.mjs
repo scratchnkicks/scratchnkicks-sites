@@ -1,0 +1,236 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { collections } from "../src/data/affiliate-picks.js";
+import { isAmazonUrl, renderAmazonButton, renderPicks } from "../src/js/render-picks.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.join(root, "dist");
+const errors = [];
+
+function fail(message) {
+  errors.push(message);
+}
+
+const DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases.";
+const pages = [
+  "index.html",
+  "shop.html",
+  "gear.html",
+  "gear-reselling.html",
+  "fishing-with-lou.html",
+  "lj-pool-life.html",
+  "about.html",
+  "404.html",
+];
+const gearPages = ["gear.html", "gear-reselling.html", "fishing-with-lou.html", "lj-pool-life.html"];
+
+if (!fs.existsSync(dist)) {
+  console.error("dist/ is missing. Run npm run build first.");
+  process.exit(1);
+}
+
+const cnamePath = path.join(dist, "CNAME");
+if (!fs.existsSync(cnamePath) || fs.readFileSync(cnamePath, "utf8").trim() !== "scratchnkicks.com") {
+  console.error("dist/CNAME must contain exactly scratchnkicks.com");
+  process.exit(1);
+}
+if (!fs.existsSync(path.join(dist, ".nojekyll"))) {
+  console.error("dist/.nojekyll is missing");
+  process.exit(1);
+}
+
+const html = new Map();
+for (const page of pages) {
+  const file = path.join(dist, page);
+  if (!fs.existsSync(file)) {
+    fail(`Missing built page ${page}`);
+    continue;
+  }
+  html.set(page, fs.readFileSync(file, "utf8"));
+}
+
+const banned = [
+  /add to cart/i,
+  /buy now/i,
+  /\$\s?\d/,
+  /★|⭐|☆/,
+  /\b\d(?:\.\d)?\s*\/\s*5\b/,
+  /out of stock/i,
+  /\bin stock\b/i,
+];
+
+for (const [page, source] of html) {
+  if (source.includes("<!--PARTIAL") || source.includes("{{")) {
+    fail(`${page} still has an unreplaced template token`);
+  }
+  if (!source.includes(DISCLOSURE)) {
+    fail(`${page} is missing the Amazon Associates disclosure`);
+  }
+  if (!source.includes("© 2026 Scratch N Kicks LLC")) {
+    fail(`${page} is missing the 2026 copyright`);
+  }
+  if (!source.includes("luis@scratchnkicks.com")) {
+    fail(`${page} is missing the contact email`);
+  }
+  for (const pattern of banned) {
+    if (pattern.test(source)) fail(`${page} contains banned commerce copy (${pattern})`);
+  }
+  const ids = new Set();
+  for (const match of source.matchAll(/\sid="([^"]+)"/g)) {
+    if (ids.has(match[1])) fail(`${page} has a duplicate id: ${match[1]}`);
+    ids.add(match[1]);
+  }
+}
+
+for (const page of gearPages) {
+  const source = html.get(page);
+  if (!source) continue;
+  const count = source.split(DISCLOSURE).length - 1;
+  if (count < 2) fail(`${page} should show the disclosure in the banner and the footer`);
+  if (!source.includes('class="disclosure"')) fail(`${page} is missing the disclosure banner`);
+}
+
+const shop = html.get("shop.html") || "";
+for (const phrase of [
+  "Browse live listings on your favorite app.",
+  "Verified 1-of-1 availability, no backorders.",
+  "Fast shipping with 1-day handling.",
+  "https://www.ebay.com/usr/scratchnkicks",
+  "https://poshmark.com/closet/scratchnkicks",
+  "https://www.mercari.com/u/scratchnkicks/",
+  "https://www.depop.com/scratchnkick/",
+]) {
+  if (!shop.includes(phrase)) fail(`shop.html is missing: ${phrase}`);
+}
+if (shop.includes("scratchnkicks/") && shop.includes("depop.com/scratchnkicks")) {
+  fail("Depop URL must not use scratchnkicks");
+}
+if (!shop.includes("Best Offer")) fail("shop.html should mention Best Offer");
+if (!/not electronics/i.test(shop)) fail("shop.html should say Depop is not electronics");
+
+const home = html.get("index.html") || "";
+if (!home.includes("Shop Live Stores")) fail("Home is missing the Shop Live Stores CTA");
+if (!home.includes("Gear &amp; Picks") && !home.includes("Gear & Picks")) {
+  fail("Home is missing the Gear & Picks CTA");
+}
+for (const target of ["./shop.html", "./gear.html", "./gear-reselling.html", "./fishing-with-lou.html", "./lj-pool-life.html"]) {
+  if (!home.includes(target)) fail(`Home is missing a link to ${target}`);
+}
+
+const about = html.get("about.html") || "";
+if (!about.includes('id="disclosure"')) fail("about.html is missing #disclosure");
+if (!about.includes('id="contact"')) fail("about.html is missing #contact");
+if (!about.includes("mailto:luis@scratchnkicks.com")) fail("about.html is missing the mailto link");
+
+function resolveHref(fromPage, href) {
+  if (
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("https:") ||
+    href.startsWith("http:") ||
+    href.startsWith("data:")
+  ) {
+    return null;
+  }
+  const [pathPart, hash] = href.split("#");
+  let resolved;
+  if (pathPart.startsWith("/")) {
+    resolved = path.normalize(path.join(dist, pathPart.slice(1)));
+  } else {
+    const baseDir = path.dirname(path.join(dist, fromPage));
+    const filePart = pathPart === "" ? fromPage : pathPart;
+    resolved = path.normalize(path.resolve(baseDir, filePart));
+  }
+  return { resolved, hash: hash || "" };
+}
+
+for (const [page, source] of html) {
+  const attrs = [...source.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+  for (const href of attrs) {
+    if (href.startsWith("/src/")) fail(`${page} still points at dev source ${href}`);
+    const target = resolveHref(page, href);
+    if (!target) continue;
+    if (!target.resolved.startsWith(dist)) {
+      fail(`${page} has a link that escapes the site: ${href}`);
+      continue;
+    }
+    const looksLikeFile = path.extname(target.resolved) !== "";
+    if (looksLikeFile && !fs.existsSync(target.resolved)) {
+      fail(`${page} links to missing file ${href}`);
+      continue;
+    }
+    if (target.hash) {
+      const host = fs.existsSync(target.resolved) ? fs.readFileSync(target.resolved, "utf8") : "";
+      if (!host.includes(`id="${target.hash}"`)) {
+        fail(`${page} links to #${target.hash} but that id is missing`);
+      }
+    }
+  }
+}
+
+const live = renderAmazonButton("https://www.amazon.com/dp/B00TEST?tag=example-20");
+if (!live.includes('rel="nofollow sponsored noopener noreferrer"')) fail("Live Amazon button is missing the required rel");
+if (!live.includes('target="_blank"')) fail("Live Amazon button is missing target=_blank");
+if (!live.includes("Check Price on Amazon")) fail("Live Amazon button has the wrong label");
+const pending = renderAmazonButton("AMAZON_SITESTRIPE_URL_HERE");
+if (pending.includes("href=")) fail("Placeholder button must not have an href");
+if (pending.includes("AMAZON_SITESTRIPE_URL_HERE")) fail("Placeholder URL leaked into the button");
+if (isAmazonUrl("http://www.amazon.com/dp/x")) fail("Non-https Amazon URLs must stay inactive");
+if (isAmazonUrl("javascript:alert(1)")) fail("javascript URLs must stay inactive");
+if (!isAmazonUrl("https://amzn.to/example")) fail("amzn.to links should be accepted");
+
+const requiredCopy = [
+  ["reselling", ["Jason Markk", "Shacke", "ForceField", "Rollo", "MUNBYN", "Clemate"]],
+  ["fishing", ["Penn Battalion", "Spinfisher", "Seaguar", "KINGFISHER", "Cordell", "Spro Prime"]],
+  ["pool", ["NAVIGATOR Premium", "Navigator Japan Blue Impact", "Radial", "3/8-10", "Uni-Loc", "Cuetec"]],
+];
+const liveUrl = /^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}\?tag=scratchnkic02-20$/;
+const draftNotice = "switched on one link at a time";
+
+let itemCount = 0;
+for (const [key, collection] of Object.entries(collections)) {
+  const root = { dataset: { picks: key, code: "T" }, innerHTML: "" };
+  renderPicks(root);
+  if (root.innerHTML.includes("AMAZON_SITESTRIPE_URL_HERE") || root.innerHTML.includes(draftNotice)) {
+    fail(`${key} still renders a placeholder or the draft notice`);
+  }
+  if (!root.innerHTML.includes(DISCLOSURE)) fail(`${key} picks did not repeat the disclosure`);
+  const buttons = root.innerHTML.match(/Check Price on Amazon/g) || [];
+  for (const group of collection.groups) {
+    for (const item of group.items) {
+      itemCount += 1;
+      if (!liveUrl.test(item.url) || !isAmazonUrl(item.url)) {
+        fail(`${item.name} is missing a tagged Amazon URL`);
+      }
+      if (!root.innerHTML.includes(item.url)) fail(`${item.name} URL was not rendered`);
+      const blob = `${item.name} ${item.blurb} ${item.note || ""}`;
+      if (/\$\s?\d|\bstars?\b|in stock|review count/i.test(blob)) {
+        fail(`${item.name} includes a price, rating, or stock claim`);
+      }
+    }
+  }
+  const renderedButtons = root.innerHTML.match(/rel="nofollow sponsored noopener noreferrer"/g) || [];
+  if (renderedButtons.length !== buttons.length || buttons.length === 0) {
+    fail(`${key} buttons are missing the Associates rel`);
+  }
+  if (!root.innerHTML.includes('target="_blank"')) fail(`${key} buttons are missing target=_blank`);
+  const expected = requiredCopy.find(([name]) => name === key);
+  for (const phrase of expected[1]) {
+    if (!root.innerHTML.includes(phrase)) fail(`${key} picks are missing "${phrase}"`);
+  }
+}
+
+if (!JSON.stringify(collections.pool).includes("Radial, 3/8-10, and Uni-Loc")) {
+  fail("Joint protectors are missing the Radial, 3/8-10, and Uni-Loc note");
+}
+
+if (itemCount !== 33) fail(`Expected 33 gear picks, found ${itemCount}`);
+
+if (errors.length) {
+  console.error(`\n${errors.length} check(s) failed:\n`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
+}
+
+console.log(`Site check passed (${pages.length} pages, ${itemCount} gear picks).`);

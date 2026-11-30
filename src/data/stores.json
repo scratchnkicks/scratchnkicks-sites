@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ebay",
+    "name": "eBay",
+    "mark": "EB",
+    "handle": "@scratchnkicks",
+    "url": "https://www.ebay.com/usr/scratchnkicks",
+    "blurb": "Sneakers, hats, polos, jeans, and vintage. Best Offer is on.",
+    "bestFor": "The widest mix — sneakers, hats, polos, jeans, and vintage.",
+    "note": "Best Offer is open on most listings. Send a fair number.",
+    "action": "Shop eBay"
+  },
+  {
+    "id": "poshmark",
+    "name": "Poshmark",
+    "mark": "PM",
+    "handle": "@scratchnkicks",
+    "url": "https://poshmark.com/closet/scratchnkicks",
+    "blurb": "Bundle a polo with a pair. Apparel, shoes, and hats in one closet.",
+    "bestFor": "Apparel and shoes when you want a bundle deal.",
+    "note": "Bundle deals live in this closet. Add a few pieces, then offer.",
+    "action": "Shop Poshmark"
+  },
+  {
+    "id": "mercari",
+    "name": "Mercari",
+    "mark": "MC",
+    "handle": "Scratch N Kicks",
+    "url": "https://www.mercari.com/u/scratchnkicks/",
+    "blurb": "Sneakers and apparel, listed for a straight yes or no.",
+    "bestFor": "A direct buy on sneakers and apparel.",
+    "note": "The profile name to look for is Scratch N Kicks.",
+    "action": "Shop Mercari"
+  },
+  {
+    "id": "depop",
+    "name": "Depop",
+    "mark": "DP",
+    "handle": "@scratchnkick",
+    "url": "https://www.depop.com/scratchnkick/",
+    "blurb": "Streetwear and apparel. Fashion-first — not electronics.",
+    "bestFor": "Streetwear and apparel. Depop is fashion, not electronics.",
+    "note": "The handle is @scratchnkick, without the last s.",
+    "action": "Shop Depop"
+  }
+]

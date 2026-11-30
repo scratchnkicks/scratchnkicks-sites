@@ -1,0 +1,35 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-bar">
+    <a class="logo" href="./index.html" aria-label="Scratch N Kicks home">{{LOGO}}</a>
+    <nav id="site-nav" class="nav-panel" aria-label="Primary">
+      <a class="nav-link{{ACTIVE_HOME}}" href="./index.html"{{CURRENT_HOME}}>Home</a>
+      <a class="nav-link{{ACTIVE_SHOP}}" href="./shop.html"{{CURRENT_SHOP}}>Shop</a>
+      <div class="nav-group">
+        <a class="nav-link{{ACTIVE_GEAR}}" href="./gear.html"{{CURRENT_GEAR}}>Gear</a>
+        <div class="submenu">
+          <a class="sub-link{{ACTIVE_RESELL}}" href="./gear-reselling.html"{{CURRENT_RESELL}}>Scratch N Kicks Picks</a>
+          <a class="sub-link{{ACTIVE_FISHING}}" href="./fishing-with-lou.html"{{CURRENT_FISHING}}>Fishing With Lou</a>
+          <a class="sub-link{{ACTIVE_POOL}}" href="./lj-pool-life.html"{{CURRENT_POOL}}>LJ Pool Life</a>
+        </div>
+      </div>
+      <a class="nav-link{{ACTIVE_ABOUT}}" href="./about.html"{{CURRENT_ABOUT}}>About</a>
+    </nav>
+    <a class="header-cta" href="./shop.html">
+      <span class="cta-short">Shop</span>
+      <span class="cta-long">Shop live</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span>
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<noscript>
+  <style>
+    @media (max-width: 959px) {
+      .nav-panel { display: block !important; position: static !important; }
+      .nav-toggle { display: none !important; }
+    }
+  </style>
+</noscript>

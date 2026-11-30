@@ -1,0 +1,20 @@
+{
+  "name": "scratch-n-kicks",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4721 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4722 --strictPort",
+    "check": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/bebas-neue": "^5.2.5",
+    "@fontsource/outfit": "^5.2.5",
+    "vite": "^6.4.1"
+  }
+}
