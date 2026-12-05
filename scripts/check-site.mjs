@@ -128,8 +128,22 @@ const work = html.get("work-with-me.html") || "";
 if (!work.includes('href="mailto:luis@scratchnkicks.com?subject=Brand%20Partnership"')) {
   fail("work-with-me.html is missing the Brand Partnership mailto");
 }
-if (!work.includes("[followers]")) {
-  fail("work-with-me.html is missing the Instagram follower placeholder");
+if (work.includes("[followers]") || work.includes("placeholder-flag") || work.includes(">Placeholder<")) {
+  fail("work-with-me.html still shows an audience placeholder");
+}
+for (const phrase of [
+  "A bracket means",
+  "Read from the public",
+  "Nothing is stored on this site.",
+]) {
+  if (work.includes(phrase)) fail(`work-with-me.html still shows internal copy: ${phrase}`);
+}
+if (!work.includes("4,500+")) fail("work-with-me.html is missing the 4,500+ audience total");
+if (!work.includes("3,373")) fail("work-with-me.html is missing the Fishing With Lou TikTok follower count");
+const fishingTikTok = work.indexOf("https://www.tiktok.com/@fishing.with.lou");
+const firstOther = work.indexOf("https://www.youtube.com/@ScratchNKicks");
+if (fishingTikTok < 0 || firstOther < 0 || fishingTikTok > firstOther) {
+  fail("Fishing With Lou TikTok should be the first audience card");
 }
 if (!work.includes('class="nav-link is-active" href="./work-with-me.html" aria-current="page"')) {
   fail("Work With Me nav item is not marked current on its own page");
@@ -140,6 +154,7 @@ for (const url of [
   "https://www.youtube.com/@LJPoolLife",
   "https://www.instagram.com/scratchnkicks/",
   "https://www.tiktok.com/@scratchnkicks",
+  "https://www.tiktok.com/@fishing.with.lou",
 ]) {
   if (!work.includes(url)) fail(`work-with-me.html is missing ${url}`);
 }
