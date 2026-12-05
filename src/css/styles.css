@@ -639,6 +639,77 @@ h3 {
 .subscribe-card h3 { font-size: clamp(1.9rem, 3vw, 2.4rem); }
 .subscribe-card .btn { margin-top: auto; width: 100%; }
 
+.audience-grid { display: grid; gap: 14px; }
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 100%;
+  padding: 16px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-top: 4px solid var(--red);
+}
+.audience-card h3 { font-size: clamp(1.9rem, 3vw, 2.4rem); }
+.audience-count {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+}
+.audience-count.is-placeholder {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--red);
+  text-transform: none;
+}
+.audience-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.placeholder-flag {
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+}
+.audience-blurb { color: var(--muted); }
+.audience-card .store-go { margin-top: auto; color: var(--ink); text-decoration: none; }
+.count-note { margin-top: 14px; max-width: 42rem; color: var(--muted); }
+.partner-card {
+  max-width: 40rem;
+  background: var(--white);
+  border: 1px solid var(--ink);
+  border-top: 4px solid var(--red);
+  padding: 16px;
+}
+.partner-card h3 { font-size: clamp(2rem, 3vw, 2.6rem); margin-bottom: 8px; }
+.partner-card p + p { margin-top: 10px; }
+.partner-card a {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
+.partner-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-weight: 700; }
+#partnership .lede a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
+
 .channel-cta {
   display: flex;
   flex-wrap: wrap;
@@ -724,7 +795,7 @@ h3 {
   text-decoration-color: var(--red);
   text-underline-offset: 3px;
 }
-#contact, #disclosure, #how, #live-stores { scroll-margin-top: 88px; }
+#contact, #disclosure, #how, #live-stores, #audience, #offer, #partners, #partnership { scroll-margin-top: 88px; }
 
 .site-footer {
   background: var(--ink);
@@ -810,7 +881,7 @@ h3 {
   .header-cta { margin-left: 0; }
   .hero { padding: 32px 0 28px; }
   .section { padding: 76px 0; }
-  .store-grid, .teaser-grid, .subscribe-grid, .why-grid, .steps { grid-template-columns: 1fr 1fr; }
+  .store-grid, .teaser-grid, .subscribe-grid, .audience-grid, .why-grid, .steps { grid-template-columns: 1fr 1fr; }
   .pick-grid { grid-template-columns: 1fr 1fr; }
   .shop-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -886,7 +957,8 @@ h3 {
     color: var(--white);
     padding-left: 12px;
   }
-  .why-grid, .steps, .teaser-grid, .subscribe-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .why-grid, .steps, .teaser-grid, .subscribe-grid, .audience-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .why-grid.offer-grid { grid-template-columns: 1fr 1fr; }
   .about-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
     align-items: start;
@@ -914,5 +986,5 @@ h3 {
 @media print {
   .site-header, .ticker, .nav-toggle, .header-cta { display: none !important; }
   body { background: #fff; }
-  .store-card, .shop-card, .teaser, .pick-card, .subscribe-card { break-inside: avoid; }
+  .store-card, .shop-card, .teaser, .pick-card, .subscribe-card, .audience-card, .partner-card { break-inside: avoid; }
 }

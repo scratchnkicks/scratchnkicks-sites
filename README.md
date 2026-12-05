@@ -21,12 +21,14 @@ Gear pages are Amazon Associates lists for three lanes:
 | Fishing With Lou | `fishing-with-lou.html` |
 | LJ Pool Life | `lj-pool-life.html` |
 | About, contact, disclosure | `about.html` |
+| Work with me | `work-with-me.html` |
 
 Direct links for video descriptions:
 
 - `https://scratchnkicks.com/gear-reselling.html`
 - `https://scratchnkicks.com/fishing-with-lou.html`
 - `https://scratchnkicks.com/lj-pool-life.html`
+- `https://scratchnkicks.com/work-with-me.html`
 
 ## Run it locally
 
