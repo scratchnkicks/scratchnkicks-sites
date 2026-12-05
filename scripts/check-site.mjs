@@ -138,12 +138,15 @@ for (const phrase of [
 ]) {
   if (work.includes(phrase)) fail(`work-with-me.html still shows internal copy: ${phrase}`);
 }
-if (!work.includes("4,500+")) fail("work-with-me.html is missing the 4,500+ audience total");
+if (!work.includes("5,800+")) fail("work-with-me.html is missing the 5,800+ audience total");
+if (work.includes("4,500+")) fail("work-with-me.html still shows the old 4,500+ total");
 if (!work.includes("3,373")) fail("work-with-me.html is missing the Fishing With Lou TikTok follower count");
+if (!work.includes("1,271")) fail("work-with-me.html is missing the LJ Pool Life TikTok follower count");
 const fishingTikTok = work.indexOf("https://www.tiktok.com/@fishing.with.lou");
-const firstOther = work.indexOf("https://www.youtube.com/@ScratchNKicks");
-if (fishingTikTok < 0 || firstOther < 0 || fishingTikTok > firstOther) {
-  fail("Fishing With Lou TikTok should be the first audience card");
+const poolTikTok = work.indexOf("https://www.tiktok.com/@ljpoollife");
+const firstYouTube = work.indexOf("https://www.youtube.com/@ScratchNKicks");
+if (fishingTikTok < 0 || poolTikTok < 0 || firstYouTube < 0 || !(fishingTikTok < poolTikTok && poolTikTok < firstYouTube)) {
+  fail("Audience cards should lead with Fishing With Lou TikTok, then LJ Pool Life TikTok");
 }
 if (!work.includes('class="nav-link is-active" href="./work-with-me.html" aria-current="page"')) {
   fail("Work With Me nav item is not marked current on its own page");
@@ -155,6 +158,7 @@ for (const url of [
   "https://www.instagram.com/scratchnkicks/",
   "https://www.tiktok.com/@scratchnkicks",
   "https://www.tiktok.com/@fishing.with.lou",
+  "https://www.tiktok.com/@ljpoollife",
 ]) {
   if (!work.includes(url)) fail(`work-with-me.html is missing ${url}`);
 }
