@@ -22,6 +22,7 @@ function applyNav(html, page) {
     SHOP: { active: page === "shop", current: page === "shop" },
     GEAR: { active: gearPages.has(page), current: page === "gear" },
     ABOUT: { active: page === "about", current: page === "about" },
+    WORK: { active: page === "work-with-me", current: page === "work-with-me" },
     RESELL: { active: page === "gear-reselling", current: page === "gear-reselling" },
     FISHING: { active: page === "fishing-with-lou", current: page === "fishing-with-lou" },
     POOL: { active: page === "lj-pool-life", current: page === "lj-pool-life" },

@@ -21,6 +21,7 @@ const pages = [
   "fishing-with-lou.html",
   "lj-pool-life.html",
   "about.html",
+  "work-with-me.html",
   "404.html",
 ];
 const gearPages = ["gear.html", "gear-reselling.html", "fishing-with-lou.html", "lj-pool-life.html"];
@@ -122,6 +123,48 @@ const about = html.get("about.html") || "";
 if (!about.includes('id="disclosure"')) fail("about.html is missing #disclosure");
 if (!about.includes('id="contact"')) fail("about.html is missing #contact");
 if (!about.includes("mailto:luis@scratchnkicks.com")) fail("about.html is missing the mailto link");
+
+const work = html.get("work-with-me.html") || "";
+if (!work.includes('href="mailto:luis@scratchnkicks.com?subject=Brand%20Partnership"')) {
+  fail("work-with-me.html is missing the Brand Partnership mailto");
+}
+if (work.includes("[followers]") || work.includes("placeholder-flag") || work.includes(">Placeholder<")) {
+  fail("work-with-me.html still shows an audience placeholder");
+}
+for (const phrase of [
+  "A bracket means",
+  "Read from the public",
+  "Nothing is stored on this site.",
+]) {
+  if (work.includes(phrase)) fail(`work-with-me.html still shows internal copy: ${phrase}`);
+}
+if (!work.includes("4,500+")) fail("work-with-me.html is missing the 4,500+ audience total");
+if (!work.includes("3,373")) fail("work-with-me.html is missing the Fishing With Lou TikTok follower count");
+const fishingTikTok = work.indexOf("https://www.tiktok.com/@fishing.with.lou");
+const firstOther = work.indexOf("https://www.youtube.com/@ScratchNKicks");
+if (fishingTikTok < 0 || firstOther < 0 || fishingTikTok > firstOther) {
+  fail("Fishing With Lou TikTok should be the first audience card");
+}
+if (!work.includes('class="nav-link is-active" href="./work-with-me.html" aria-current="page"')) {
+  fail("Work With Me nav item is not marked current on its own page");
+}
+for (const url of [
+  "https://www.youtube.com/@ScratchNKicks",
+  "https://www.youtube.com/@FishingWithLou",
+  "https://www.youtube.com/@LJPoolLife",
+  "https://www.instagram.com/scratchnkicks/",
+  "https://www.tiktok.com/@scratchnkicks",
+  "https://www.tiktok.com/@fishing.with.lou",
+]) {
+  if (!work.includes(url)) fail(`work-with-me.html is missing ${url}`);
+}
+for (const [page, source] of html) {
+  const hits = source.split('href="./work-with-me.html"').length - 1;
+  if (hits < 2) fail(`${page} should link to Work With Me from the nav and the footer`);
+  if (page !== "work-with-me.html" && source.includes('class="nav-link is-active" href="./work-with-me.html"')) {
+    fail(`${page} marks Work With Me as the current page`);
+  }
+}
 
 function resolveHref(fromPage, href) {
   if (

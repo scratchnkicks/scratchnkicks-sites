@@ -31,6 +31,7 @@ export default defineConfig({
         fishing: resolve(root, "fishing-with-lou.html"),
         pool: resolve(root, "lj-pool-life.html"),
         about: resolve(root, "about.html"),
+        workWithMe: resolve(root, "work-with-me.html"),
         notFound: resolve(root, "404.html"),
       },
     },
