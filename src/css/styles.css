@@ -752,6 +752,41 @@ h3 {
   text-underline-offset: 3px;
 }
 .partner-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-weight: 700; }
+.kit-grid { display: grid; gap: 14px; }
+.kit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 100%;
+  padding: 16px;
+  background: var(--white);
+  color: var(--ink);
+  border-top: 4px solid var(--red);
+}
+.kit-card .kicker { color: var(--ink); }
+.kit-card h3 { font-size: clamp(1.9rem, 3vw, 2.4rem); }
+.kit-card p { color: var(--muted); }
+.kit-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+}
+.kit-card .btn {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding-block: 14px;
+}
+.kit-note {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
 #partnership .lede a {
   font-weight: 700;
   text-decoration: underline;
@@ -844,7 +879,7 @@ h3 {
   text-decoration-color: var(--red);
   text-underline-offset: 3px;
 }
-#contact, #disclosure, #how, #live-stores, #audience, #offer, #partners, #partnership { scroll-margin-top: 88px; }
+#contact, #disclosure, #how, #live-stores, #audience, #offer, #partners, #kit, #partnership { scroll-margin-top: 88px; }
 
 .site-footer {
   background: var(--ink);
@@ -1013,7 +1048,7 @@ h3 {
     color: var(--white);
     padding-left: 12px;
   }
-  .why-grid, .steps, .teaser-grid, .subscribe-grid, .audience-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .why-grid, .steps, .teaser-grid, .subscribe-grid, .audience-grid, .kit-grid { grid-template-columns: 1fr 1fr 1fr; }
   .why-grid.offer-grid { grid-template-columns: 1fr 1fr; }
   .about-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
@@ -1042,5 +1077,5 @@ h3 {
 @media print {
   .site-header, .ticker, .nav-toggle, .header-cta { display: none !important; }
   body { background: #fff; }
-  .store-card, .shop-card, .teaser, .pick-card, .subscribe-card, .audience-card, .partner-card { break-inside: avoid; }
+  .store-card, .shop-card, .teaser, .pick-card, .subscribe-card, .audience-card, .partner-card, .kit-card { break-inside: avoid; }
 }
