@@ -1,0 +1,96 @@
+{
+  "updated": "Dec 10, 2026",
+  "intro": "Gear I'd recommend for sneaker care, storage, denim care and reselling.",
+  "picks": [
+    {
+      "rank": 1,
+      "name": "Jason Markk Essential Kit",
+      "asin": "B00D12KGVW",
+      "category": "Sneaker care & cleaning",
+      "note": "Concentrated cleaner plus a stiff brush: the simple starter kit for leather, rubber and midsoles.",
+      "image": "01-essential-kit.webp",
+      "alt": "Illustration of a black leather sneaker beside a white cleaner bottle and a wooden brush, on a black surface with a red panel behind them."
+    },
+    {
+      "rank": 2,
+      "name": "Crep Protect Suede Scuff Eraser",
+      "asin": "B0774XP86B",
+      "category": "Sneaker care & cleaning",
+      "note": "Pocket-size dry eraser that lifts scuffs and marks off suede and nubuck, no water needed.",
+      "image": "02-suede-eraser.webp",
+      "alt": "Illustration of a cream suede eraser block in a round metal tin next to the toe of a tan suede shoe, with eraser crumbs on a black surface and a red triangle behind."
+    },
+    {
+      "rank": 3,
+      "name": "Jason Markk Sneaker Protector Repel Spray",
+      "asin": "B075B2KJSR",
+      "category": "Sneaker care & cleaning",
+      "note": "Water and stain repellent to spray on before the first wear.",
+      "image": "03-protector-spray.webp",
+      "alt": "Illustration of a black spray bottle next to a white sneaker beaded with water droplets, against a black background with a red diagonal panel."
+    },
+    {
+      "rank": 4,
+      "name": "Clear Stackable Sneaker Storage Boxes",
+      "asin": "B0B3MK2XCZ",
+      "category": "Sneaker storage & display",
+      "note": "Clear, stackable boxes with a magnetic door: keep pairs dust-free and still on display.",
+      "image": "04-shoe-boxes.webp",
+      "alt": "Illustration of three clear stackable boxes, each holding a white sneaker, stacked on a red shelf against a black background."
+    },
+    {
+      "rank": 5,
+      "name": "Stratton Cedar Shoe Trees",
+      "asin": "B07W3XTLZ1",
+      "category": "Sneaker storage & display",
+      "note": "Cedar shoe trees help pairs hold their shape and absorb moisture between wears; an easy gift.",
+      "image": "05-shoe-trees.webp",
+      "alt": "Illustration of a pair of light wood shoe trees with metal springs, standing in front of a red panel on a black background."
+    },
+    {
+      "rank": 6,
+      "name": "Woolite Darks Liquid Laundry Detergent",
+      "asin": "B004S6C0I2",
+      "category": "Denim & apparel care",
+      "note": "Fade-protecting wash that keeps dark jeans and clothes looking dark.",
+      "image": "06-dark-wash.webp",
+      "alt": "Illustration of folded dark blue jeans beside a white detergent jug with a red cap, soap bubbles on the black surface, and a red panel behind."
+    },
+    {
+      "rank": 7,
+      "name": "Nelko Bluetooth 4x6 Thermal Label Printer",
+      "asin": "B0CHJF2DDF",
+      "category": "Shipping & reseller gear",
+      "note": "Ink-free 4x6 shipping labels from your phone: the reseller desk upgrade.",
+      "image": "07-label-printer.webp",
+      "alt": "Illustration of a white thermal label printer feeding a blank label, next to a roll of labels, on a black surface with a red panel behind."
+    },
+    {
+      "rank": 8,
+      "name": "10x13 Self-Seal Poly Mailers (100 pack)",
+      "asin": "B075DXSXZV",
+      "category": "Shipping & reseller gear",
+      "note": "Waterproof, lightweight bags for packing tees, hoodies and jeans for shipping.",
+      "image": "08-poly-mailers.webp",
+      "alt": "Illustration of a stack of white poly mailers and an open mailer holding a folded black hoodie, against a black background with a red panel."
+    },
+    {
+      "rank": 9,
+      "name": "Carhartt A18 Knit Cuffed Beanie",
+      "asin": "B002G9UDYG",
+      "category": "Streetwear accessories",
+      "note": "A streetwear staple beanie and an easy stocking stuffer.",
+      "image": "09-beanie.webp",
+      "alt": "Illustration of a black ribbed knit beanie with a folded cuff, centered on a red square against a black background."
+    },
+    {
+      "rank": 10,
+      "name": "Crep Protect Shoe Care Gift Set",
+      "asin": "B07T26CHXV",
+      "category": "Holiday gift picks",
+      "note": "All-in-one sneaker care gift set (cleaner, protector, brush, cloth) for the sneakerhead on your list.",
+      "image": "10-care-gift-set.webp",
+      "alt": "Illustration of an open black gift box tied with a red ribbon, holding a black bottle, a brush, and a folded white cloth."
+    }
+  ]
+}

@@ -32,6 +32,7 @@ export default defineConfig({
         pool: resolve(root, "lj-pool-life.html"),
         about: resolve(root, "about.html"),
         workWithMe: resolve(root, "work-with-me.html"),
+        picks: resolve(root, "picks/index.html"),
         notFound: resolve(root, "404.html"),
       },
     },
