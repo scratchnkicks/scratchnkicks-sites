@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { footerStores, homeStores, moreGear, shopStores } from "./src/render/fragments.js";
+import { renderTop10Cards, renderTop10Head } from "./src/render/top10.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -9,10 +10,19 @@ function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
 }
 
-function pageName(ctx) {
-  const filename = ctx?.filename || ctx?.path || "";
-  const base = filename.split(/[/\\]/).pop() || "index.html";
-  return base.replace(/\.html$/, "") || "index";
+function pageContext(ctx) {
+  const filename = String(ctx?.filename || "").split(path.sep).join("/");
+  const urlPath = String(ctx?.path || "");
+  if (filename.endsWith("/picks/index.html") || /\/picks\/(?:index\.html)?$/.test(urlPath)) {
+    return { page: "picks", prefix: "../" };
+  }
+  const base = (filename.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  return { page: base, prefix: "./" };
+}
+
+function withPrefix(html, prefix) {
+  if (prefix === "./") return html;
+  return html.replaceAll('href="./', `href="${prefix}`).replaceAll('src="./', 'src="/');
 }
 
 function applyNav(html, page) {
@@ -21,6 +31,7 @@ function applyNav(html, page) {
     HOME: { active: page === "index", current: page === "index" },
     SHOP: { active: page === "shop", current: page === "shop" },
     GEAR: { active: gearPages.has(page), current: page === "gear" },
+    PICKS: { active: page === "picks", current: page === "picks" },
     ABOUT: { active: page === "about", current: page === "about" },
     WORK: { active: page === "work-with-me", current: page === "work-with-me" },
     RESELL: { active: page === "gear-reselling", current: page === "gear-reselling" },
@@ -60,14 +71,15 @@ export function partialsPlugin() {
     transformIndexHtml: {
       order: "pre",
       handler(html, ctx) {
-        const page = pageName(ctx);
+        const { page, prefix } = pageContext(ctx);
         const logo = read("src/partials/logo.html").trim();
         const disclosure = read("src/partials/disclosure.html").trim();
         let header = read("src/partials/header.html").replaceAll("{{LOGO}}", logo);
         let footer = read("src/partials/footer.html").replaceAll("{{LOGO}}", logo);
-        header = applyNav(header, page);
+        header = withPrefix(applyNav(header, page), prefix);
+        footer = withPrefix(footer, prefix);
         const stores = loadStores();
-        return html
+        let out = html
           .replaceAll("<!--PARTIAL:HEADER-->", header.trim())
           .replaceAll("<!--PARTIAL:FOOTER-->", footer.trim())
           .replaceAll("<!--PARTIAL:DISCLOSURE-->", disclosure)
@@ -75,11 +87,21 @@ export function partialsPlugin() {
           .replaceAll("<!--PARTIAL:SHOP_STORES-->", shopStores(stores))
           .replaceAll("<!--PARTIAL:FOOTER_STORES-->", footerStores(stores))
           .replaceAll("<!--PARTIAL:MORE_GEAR-->", moreGear(page));
+        if (out.includes("<!--PARTIAL:TOP10")) {
+          out = out
+            .replaceAll("<!--PARTIAL:TOP10_HEAD-->", renderTop10Head())
+            .replaceAll("<!--PARTIAL:TOP10-->", renderTop10Cards());
+        }
+        return out;
       },
     },
     handleHotUpdate({ file, server }) {
       const normalized = file.split(path.sep).join("/");
-      if (normalized.includes("/src/partials/") || normalized.endsWith("/src/data/stores.json")) {
+      if (
+        normalized.includes("/src/partials/") ||
+        normalized.endsWith("/src/data/stores.json") ||
+        normalized.endsWith("/src/data/top10.json")
+      ) {
         server.ws.send({ type: "full-reload" });
       }
     },

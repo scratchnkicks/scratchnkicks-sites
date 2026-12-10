@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collections } from "../src/data/affiliate-picks.js";
 import { isAmazonUrl, renderAmazonButton, renderPicks } from "../src/js/render-picks.js";
+import { amazonUrl, loadTop10 } from "../src/render/top10.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -22,9 +23,10 @@ const pages = [
   "lj-pool-life.html",
   "about.html",
   "work-with-me.html",
+  "picks/index.html",
   "404.html",
 ];
-const gearPages = ["gear.html", "gear-reselling.html", "fishing-with-lou.html", "lj-pool-life.html"];
+const bannerPages = ["gear.html", "gear-reselling.html", "fishing-with-lou.html", "lj-pool-life.html", "picks/index.html"];
 
 if (!fs.existsSync(dist)) {
   console.error("dist/ is missing. Run npm run build first.");
@@ -84,7 +86,7 @@ for (const [page, source] of html) {
   }
 }
 
-for (const page of gearPages) {
+for (const page of bannerPages) {
   const source = html.get(page);
   if (!source) continue;
   const count = source.split(DISCLOSURE).length - 1;
@@ -163,10 +165,15 @@ for (const url of [
   if (!work.includes(url)) fail(`work-with-me.html is missing ${url}`);
 }
 for (const [page, source] of html) {
-  const hits = source.split('href="./work-with-me.html"').length - 1;
+  const hits = (source.match(/href="(?:\.\.\/|\.\/)work-with-me\.html"/g) || []).length;
   if (hits < 2) fail(`${page} should link to Work With Me from the nav and the footer`);
   if (page !== "work-with-me.html" && source.includes('class="nav-link is-active" href="./work-with-me.html"')) {
     fail(`${page} marks Work With Me as the current page`);
+  }
+  const top10Links = (source.match(/href="(?:\.\.\/|\.\/)picks\/"/g) || []).length;
+  if (top10Links < 2) fail(`${page} should link to Top 10 from the nav and the footer`);
+  if (page !== "picks/index.html" && source.includes('href="./picks/" aria-current="page"')) {
+    fail(`${page} marks Top 10 as the current page`);
   }
 }
 
@@ -182,13 +189,15 @@ function resolveHref(fromPage, href) {
   }
   const [pathPart, hash] = href.split("#");
   let resolved;
-  if (pathPart.startsWith("/")) {
+  if (pathPart === "") {
+    resolved = path.normalize(path.join(dist, fromPage));
+  } else if (pathPart.startsWith("/")) {
     resolved = path.normalize(path.join(dist, pathPart.slice(1)));
   } else {
     const baseDir = path.dirname(path.join(dist, fromPage));
-    const filePart = pathPart === "" ? fromPage : pathPart;
-    resolved = path.normalize(path.resolve(baseDir, filePart));
+    resolved = path.normalize(path.resolve(baseDir, pathPart));
   }
+  if (pathPart.endsWith("/")) resolved = path.join(resolved, "index.html");
   return { resolved, hash: hash || "" };
 }
 
@@ -273,6 +282,53 @@ if (!JSON.stringify(collections.pool).includes("Radial, 3/8-10, and Uni-Loc")) {
 }
 
 if (itemCount !== 33) fail(`Expected 33 gear picks, found ${itemCount}`);
+
+const weekly = loadTop10();
+const picksPage = html.get("picks/index.html") || "";
+if (!picksPage.includes("Lou&#39;s Top 10 — updated Dec 10, 2026") && !picksPage.includes("Lou's Top 10 — updated Dec 10, 2026")) {
+  fail("picks page is missing the Lou's Top 10 heading");
+}
+if (!picksPage.includes("denim care and reselling.")) {
+  fail("picks page is missing the intro line");
+}
+if (!picksPage.includes("<title>Lou's Top 10 · Scratch N Kicks</title>")) {
+  fail("picks page title is missing");
+}
+if (!picksPage.includes('name="description" content="Lou\'s Top 10, updated Dec 10, 2026.')) {
+  fail("picks page meta description is missing");
+}
+if (!picksPage.includes('class="nav-link is-active" href="../picks/" aria-current="page"')) {
+  fail("Top 10 nav item is not marked current on its own page");
+}
+if (picksPage.includes('href="../index.html" aria-current="page"') || picksPage.includes('href="./shop.html"')) {
+  fail("picks page header links do not account for the /picks/ directory");
+}
+const shopButtons = picksPage.match(/Shop on Amazon/g) || [];
+const sponsored = picksPage.match(/rel="sponsored noopener noreferrer"/g) || [];
+const blanks = picksPage.match(/target="_blank"/g) || [];
+if (shopButtons.length !== 10) fail(`Expected 10 Shop on Amazon buttons, found ${shopButtons.length}`);
+if (sponsored.length !== 10) fail("Each Top 10 button needs rel=\"sponsored noopener noreferrer\"");
+if ((picksPage.match(/>Illustration</g) || []).length !== 10) fail("Each Top 10 card needs an Illustration label");
+if ((picksPage.match(/loading="lazy"/g) || []).length !== 10) fail("Each Top 10 image should lazy-load");
+let cursor = -1;
+for (const pick of weekly.picks) {
+  const url = amazonUrl(pick.asin);
+  if (!picksPage.includes(url)) fail(`${pick.name} is missing ${url}`);
+  if (!picksPage.includes(`src="/picks/img/${pick.image}"`)) fail(`${pick.name} image was not rendered`);
+  if (!picksPage.includes(`alt="${pick.alt.replace(/"/g, "&quot;")}"`) && !picksPage.includes(pick.alt)) {
+    fail(`${pick.name} alt text was not rendered`);
+  }
+  const at = picksPage.indexOf(pick.name);
+  if (at < 0 || at < cursor) fail(`${pick.name} is missing or out of rank order`);
+  cursor = at;
+  const imageFile = path.join(dist, "picks/img", pick.image);
+  if (!fs.existsSync(imageFile)) fail(`dist is missing ${pick.image}`);
+  else if (fs.statSync(imageFile).size > 200 * 1024) fail(`${pick.image} is over 200 KB in dist`);
+}
+if (blanks.length < 10) fail("Top 10 buttons are missing target=_blank");
+if (picksPage.includes("rating_seen") || picksPage.includes("rating_count")) {
+  fail("picks page leaked rating fields from the weekly data");
+}
 
 if (errors.length) {
   console.error(`\n${errors.length} check(s) failed:\n`);

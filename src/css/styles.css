@@ -927,6 +927,72 @@ h3 {
 
 .empty-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
+.top10-hero h1 { max-width: 20ch; }
+.top10-grid {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+.top10-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--white);
+  border: 1px solid var(--ink);
+}
+.top10-figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1;
+  background: #000;
+  overflow: hidden;
+}
+.top10-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.top10-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  background: var(--ink);
+  color: var(--white);
+  border: 2px solid var(--white);
+  padding: 4px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.top10-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+.top10-rank {
+  font-family: var(--display);
+  font-size: 2.4rem;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--red);
+}
+.top10-card h2 { font-size: clamp(1.5rem, 2vw, 1.85rem); }
+.top10-cat {
+  border: 1px solid var(--ink);
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.top10-note { color: var(--muted); }
+.top10-card .btn { margin-top: auto; width: 100%; }
+
 @media (hover: hover) {
   .btn:hover:not(.is-pending),
   .store-card:hover,
@@ -973,7 +1039,7 @@ h3 {
     gap: 12px 36px;
     padding: 28px 24px;
   }
-  .pick-grid { grid-template-columns: 1fr 1fr; }
+  .pick-grid, .top10-grid { grid-template-columns: 1fr 1fr; }
   .shop-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -1048,7 +1114,7 @@ h3 {
     color: var(--white);
     padding-left: 12px;
   }
-  .why-grid, .steps, .teaser-grid, .subscribe-grid, .audience-grid, .kit-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .why-grid, .steps, .teaser-grid, .subscribe-grid, .audience-grid, .kit-grid, .top10-grid { grid-template-columns: 1fr 1fr 1fr; }
   .why-grid.offer-grid { grid-template-columns: 1fr 1fr; }
   .about-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
@@ -1077,5 +1143,5 @@ h3 {
 @media print {
   .site-header, .ticker, .nav-toggle, .header-cta { display: none !important; }
   body { background: #fff; }
-  .store-card, .shop-card, .teaser, .pick-card, .subscribe-card, .audience-card, .partner-card, .kit-card { break-inside: avoid; }
+  .store-card, .shop-card, .teaser, .pick-card, .top10-card, .subscribe-card, .audience-card, .partner-card, .kit-card { break-inside: avoid; }
 }
