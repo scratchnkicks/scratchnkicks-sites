@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collections } from "../src/data/affiliate-picks.js";
 import { isAmazonUrl, renderAmazonButton, renderPicks } from "../src/js/render-picks.js";
-import { amazonUrl, loadTop10 } from "../src/render/top10.js";
+import { amazonUrl, loadTop10, loadTop10Archive } from "../src/render/top10.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -284,17 +284,20 @@ if (!JSON.stringify(collections.pool).includes("Radial, 3/8-10, and Uni-Loc")) {
 if (itemCount !== 33) fail(`Expected 33 gear picks, found ${itemCount}`);
 
 const weekly = loadTop10();
+const archive = loadTop10Archive();
 const picksPage = html.get("picks/index.html") || "";
-if (!picksPage.includes("Lou&#39;s Top 10 — updated Dec 10, 2026") && !picksPage.includes("Lou's Top 10 — updated Dec 10, 2026")) {
+const heading = `Lou's Top 10 — updated ${weekly.updated}`;
+if (!picksPage.includes(heading) && !picksPage.includes(heading.replace("'", "&#39;"))) {
   fail("picks page is missing the Lou's Top 10 heading");
 }
+if (weekly.updated !== "Dec 14, 2026") fail("current Top 10 date should be Dec 14, 2026");
 if (!picksPage.includes("denim care and reselling.")) {
   fail("picks page is missing the intro line");
 }
 if (!picksPage.includes("<title>Lou's Top 10 · Scratch N Kicks</title>")) {
   fail("picks page title is missing");
 }
-if (!picksPage.includes('name="description" content="Lou\'s Top 10, updated Dec 10, 2026.')) {
+if (!picksPage.includes('name="description" content="Lou\'s Top 10, updated Dec 14, 2026.')) {
   fail("picks page meta description is missing");
 }
 if (!picksPage.includes('class="nav-link is-active" href="../picks/" aria-current="page"')) {
@@ -303,13 +306,36 @@ if (!picksPage.includes('class="nav-link is-active" href="../picks/" aria-curren
 if (picksPage.includes('href="../index.html" aria-current="page"') || picksPage.includes('href="./shop.html"')) {
   fail("picks page header links do not account for the /picks/ directory");
 }
+const archivedPicks = archive.weeks.flatMap((week) => week.picks);
 const shopButtons = picksPage.match(/Shop on Amazon/g) || [];
 const sponsored = picksPage.match(/rel="sponsored noopener noreferrer"/g) || [];
 const blanks = picksPage.match(/target="_blank"/g) || [];
-if (shopButtons.length !== 10) fail(`Expected 10 Shop on Amazon buttons, found ${shopButtons.length}`);
-if (sponsored.length !== 10) fail("Each Top 10 button needs rel=\"sponsored noopener noreferrer\"");
-if ((picksPage.match(/>Illustration</g) || []).length !== 10) fail("Each Top 10 card needs an Illustration label");
-if ((picksPage.match(/loading="lazy"/g) || []).length !== 10) fail("Each Top 10 image should lazy-load");
+const expectedButtons = weekly.picks.length + archivedPicks.length;
+if (shopButtons.length !== expectedButtons) {
+  fail(`Expected ${expectedButtons} Shop on Amazon buttons, found ${shopButtons.length}`);
+}
+if (sponsored.length !== expectedButtons) fail("Each Top 10 button needs rel=\"sponsored noopener noreferrer\"");
+if ((picksPage.match(/>Illustration</g) || []).length !== expectedButtons) {
+  fail("Each current and archived pick needs an Illustration label");
+}
+if ((picksPage.match(/loading="lazy"/g) || []).length !== expectedButtons) {
+  fail("Each Top 10 image should lazy-load");
+}
+const archiveAt = picksPage.indexOf('id="previous-top10s"');
+if (archiveAt < 0 || picksPage.indexOf('class="top10-grid"') > archiveAt) {
+  fail("Previous Top 10s should sit below the current list");
+}
+if (!picksPage.includes("<h2 id=\"previous-top10s\">Previous Top 10s</h2>")) {
+  fail("picks page is missing the Previous Top 10s heading");
+}
+if (!picksPage.includes('<details class="top10-week"')) fail("archive weeks should use a details block");
+if (/<details class="top10-week"[^>]*\sopen[\s>]/.test(picksPage)) {
+  fail("archive weeks should start collapsed");
+}
+if (!archive.weeks.some((week) => week.title === "Week of Dec 10, 2026" && week.id === "2026-12-10")) {
+  fail("week of Dec 10, 2026 is missing from the archive");
+}
+if (!picksPage.includes("Week of Dec 10, 2026")) fail("archive summary is missing Week of Dec 10, 2026");
 let cursor = -1;
 for (const pick of weekly.picks) {
   const url = amazonUrl(pick.asin);
@@ -319,11 +345,26 @@ for (const pick of weekly.picks) {
     fail(`${pick.name} alt text was not rendered`);
   }
   const at = picksPage.indexOf(pick.name);
-  if (at < 0 || at < cursor) fail(`${pick.name} is missing or out of rank order`);
+  if (at < 0 || at > archiveAt || at < cursor) fail(`${pick.name} is missing, out of rank order, or below the archive`);
   cursor = at;
   const imageFile = path.join(dist, "picks/img", pick.image);
   if (!fs.existsSync(imageFile)) fail(`dist is missing ${pick.image}`);
   else if (fs.statSync(imageFile).size > 200 * 1024) fail(`${pick.image} is over 200 KB in dist`);
+}
+let archiveCursor = archiveAt;
+for (const week of archive.weeks) {
+  const summaryAt = picksPage.indexOf(week.title, archiveCursor);
+  if (summaryAt < 0) fail(`${week.title} was not rendered`);
+  archiveCursor = summaryAt;
+  for (const pick of week.picks) {
+    const url = amazonUrl(pick.asin);
+    const at = picksPage.indexOf(pick.name, archiveCursor);
+    if (at < 0) fail(`${week.title} is missing ${pick.name}`);
+    if (!picksPage.includes(url)) fail(`${pick.name} is missing ${url}`);
+    archiveCursor = at;
+    const imageFile = path.join(dist, "picks/img", pick.image);
+    if (!fs.existsSync(imageFile)) fail(`dist is missing archived ${pick.image}`);
+  }
 }
 if (blanks.length < 10) fail("Top 10 buttons are missing target=_blank");
 if (picksPage.includes("rating_seen") || picksPage.includes("rating_count")) {

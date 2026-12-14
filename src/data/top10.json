@@ -1,96 +1,96 @@
 {
-  "updated": "Dec 10, 2026",
+  "updated": "Dec 14, 2026",
   "intro": "Gear I'd recommend for sneaker care, storage, denim care and reselling.",
   "picks": [
     {
       "rank": 1,
-      "name": "Jason Markk Essential Kit",
-      "asin": "B00D12KGVW",
-      "category": "Sneaker care & cleaning",
-      "note": "Concentrated cleaner plus a stiff brush: the simple starter kit for leather, rubber and midsoles.",
-      "image": "01-essential-kit.webp",
-      "alt": "Illustration of a black leather sneaker beside a white cleaner bottle and a wooden brush, on a black surface with a red panel behind them."
+      "name": "Sneaker Freaker: The Ultimate Sneaker Book (TASCHEN)",
+      "asin": "3836572230",
+      "category": "Holiday gift picks",
+      "note": "672-page hardcover history of sneaker culture: the coffee-table gift every sneakerhead will actually read.",
+      "image": "01-sneaker-book.webp",
+      "alt": "Illustration of a white hardcover book with a line drawing of a sneaker on the cover, beside a white sneaker, on a glossy red pedestal against a black background."
     },
     {
       "rank": 2,
-      "name": "Crep Protect Suede Scuff Eraser",
-      "asin": "B0774XP86B",
+      "name": "ForceField Sneaker Crease Protectors",
+      "asin": "B00PKNWPZU",
       "category": "Sneaker care & cleaning",
-      "note": "Pocket-size dry eraser that lifts scuffs and marks off suede and nubuck, no water needed.",
-      "image": "02-suede-eraser.webp",
-      "alt": "Illustration of a cream suede eraser block in a round metal tin next to the toe of a tan suede shoe, with eraser crumbs on a black surface and a red triangle behind."
+      "note": "Soft foam toe-box inserts that help stop creases so your pairs keep their shape longer.",
+      "image": "02-crease-guards.webp",
+      "alt": "Illustration of a white sneaker on a red shelf with two white foam crease guards floating above the toe, against a black background."
     },
     {
       "rank": 3,
-      "name": "Jason Markk Sneaker Protector Repel Spray",
-      "asin": "B075B2KJSR",
+      "name": "Jason Markk Quick Wipes (30 pack)",
+      "asin": "B01CIHE65C",
       "category": "Sneaker care & cleaning",
-      "note": "Water and stain repellent to spray on before the first wear.",
-      "image": "03-protector-spray.webp",
-      "alt": "Illustration of a black spray bottle next to a white sneaker beaded with water droplets, against a black background with a red diagonal panel."
+      "note": "Individually wrapped, dual-texture wipes for on-the-go scuff and dirt touch-ups on leather and rubber.",
+      "image": "03-quick-wipes.webp",
+      "alt": "Illustration of silver wipe packets and a white textured wipe next to the toe of a white sneaker, on a glossy red block against a black background."
     },
     {
       "rank": 4,
-      "name": "Clear Stackable Sneaker Storage Boxes",
-      "asin": "B0B3MK2XCZ",
+      "name": "SONGMICS 10-Tier Metal Shoe Rack",
+      "asin": "B0DQP8LFVV",
       "category": "Sneaker storage & display",
-      "note": "Clear, stackable boxes with a magnetic door: keep pairs dust-free and still on display.",
-      "image": "04-shoe-boxes.webp",
-      "alt": "Illustration of three clear stackable boxes, each holding a white sneaker, stacked on a red shelf against a black background."
+      "note": "Holds about 40 pairs, splits into two 5-tier racks, and shelves set flat or angled to show off the rotation.",
+      "image": "04-shoe-rack.webp",
+      "alt": "Illustration of a black metal shoe rack filled with white, black, and red sneakers, standing on a red floor against a black background."
     },
     {
       "rank": 5,
-      "name": "Stratton Cedar Shoe Trees",
-      "asin": "B07W3XTLZ1",
-      "category": "Sneaker storage & display",
-      "note": "Cedar shoe trees help pairs hold their shape and absorb moisture between wears; an easy gift.",
-      "image": "05-shoe-trees.webp",
-      "alt": "Illustration of a pair of light wood shoe trees with metal springs, standing in front of a red panel on a black background."
+      "name": "Conair Fabric Shaver and Lint Remover",
+      "asin": "B008I25368",
+      "category": "Denim & apparel care",
+      "note": "Shaves pills and fuzz off hoodies, sweaters and fleece so they look fresh again; great prep before listing.",
+      "image": "05-fabric-shaver.webp",
+      "alt": "Illustration of a white fabric shaver resting on a folded gray sweater with pilled fabric, on a glossy red surface against a black background."
     },
     {
       "rank": 6,
-      "name": "Woolite Darks Liquid Laundry Detergent",
-      "asin": "B004S6C0I2",
+      "name": "HiLIFE Handheld Garment Steamer",
+      "asin": "B07HF3X6Y4",
       "category": "Denim & apparel care",
-      "note": "Fade-protecting wash that keeps dark jeans and clothes looking dark.",
-      "image": "06-dark-wash.webp",
-      "alt": "Illustration of folded dark blue jeans beside a white detergent jug with a red cap, soap bubbles on the black surface, and a red panel behind."
+      "note": "Compact handheld steamer that knocks wrinkles out of tees, flannels and shirts in minutes; no ironing board.",
+      "image": "06-garment-steamer.webp",
+      "alt": "Illustration of a white handheld steamer sending steam toward a red and black plaid flannel shirt on a hanger, above a red surface."
     },
     {
       "rank": 7,
-      "name": "Nelko Bluetooth 4x6 Thermal Label Printer",
-      "asin": "B0CHJF2DDF",
+      "name": "Accuteck 86 lb Digital Shipping Scale",
+      "asin": "B016LL8AIU",
       "category": "Shipping & reseller gear",
-      "note": "Ink-free 4x6 shipping labels from your phone: the reseller desk upgrade.",
-      "image": "07-label-printer.webp",
-      "alt": "Illustration of a white thermal label printer feeding a blank label, next to a roll of labels, on a black surface with a red panel behind."
+      "note": "Weigh every package to the 0.1 oz before buying labels so you never overpay or underpay postage.",
+      "image": "07-shipping-scale.webp",
+      "alt": "Illustration of a black digital shipping scale with a black mailer on the platform, on a red surface beside a clear cube."
     },
     {
       "rank": 8,
-      "name": "10x13 Self-Seal Poly Mailers (100 pack)",
-      "asin": "B075DXSXZV",
+      "name": "Mr. Pen Heavy Duty Packing Tape Gun (2 inch)",
+      "asin": "B07XD6GWGZ",
       "category": "Shipping & reseller gear",
-      "note": "Waterproof, lightweight bags for packing tees, hoodies and jeans for shipping.",
-      "image": "08-poly-mailers.webp",
-      "alt": "Illustration of a stack of white poly mailers and an open mailer holding a folded black hoodie, against a black background with a red panel."
+      "note": "One-hand tape gun (comes with a roll) that makes sealing shoe boxes and shipping cartons fast.",
+      "image": "08-tape-gun.webp",
+      "alt": "Illustration of a red packing tape gun sealing a cardboard box, on a red surface against a black background."
     },
     {
       "rank": 9,
-      "name": "Carhartt A18 Knit Cuffed Beanie",
-      "asin": "B002G9UDYG",
+      "name": "Entchin Water-Resistant 4-Zipper Belt Bag",
+      "asin": "B079N8H878",
       "category": "Streetwear accessories",
-      "note": "A streetwear staple beanie and an easy stocking stuffer.",
-      "image": "09-beanie.webp",
-      "alt": "Illustration of a black ribbed knit beanie with a folded cuff, centered on a red square against a black background."
+      "note": "Wear it crossbody or at the waist: a clean black bag for phone, cards and keys; easy gift.",
+      "image": "09-belt-bag.webp",
+      "alt": "Illustration of a black multi-zipper belt bag hanging from a red hook, on a glossy red surface against a black background."
     },
     {
       "rank": 10,
-      "name": "Crep Protect Shoe Care Gift Set",
-      "asin": "B07T26CHXV",
-      "category": "Holiday gift picks",
-      "note": "All-in-one sneaker care gift set (cleaner, protector, brush, cloth) for the sneakerhead on your list.",
-      "image": "10-care-gift-set.webp",
-      "alt": "Illustration of an open black gift box tied with a red ribbon, holding a black bottle, a brush, and a folded white cloth."
+      "name": "Nike Everyday Cushioned Crew Socks (3 pairs)",
+      "asin": "B07FKG4R1Z",
+      "category": "Streetwear accessories",
+      "note": "Classic cushioned crew socks that look right with every pair; the go-to stocking stuffer.",
+      "image": "10-crew-socks.webp",
+      "alt": "Illustration of folded gray, black, and white crew socks beside a pair of white socks and a red ribbon, on a red block against a black background."
     }
   ]
 }
