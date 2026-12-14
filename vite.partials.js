@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { footerStores, homeStores, moreGear, shopStores } from "./src/render/fragments.js";
-import { renderTop10Cards, renderTop10Head } from "./src/render/top10.js";
+import { renderTop10Archive, renderTop10Cards, renderTop10Head } from "./src/render/top10.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -90,6 +90,7 @@ export function partialsPlugin() {
         if (out.includes("<!--PARTIAL:TOP10")) {
           out = out
             .replaceAll("<!--PARTIAL:TOP10_HEAD-->", renderTop10Head())
+            .replaceAll("<!--PARTIAL:TOP10_ARCHIVE-->", renderTop10Archive())
             .replaceAll("<!--PARTIAL:TOP10-->", renderTop10Cards());
         }
         return out;
@@ -100,7 +101,8 @@ export function partialsPlugin() {
       if (
         normalized.includes("/src/partials/") ||
         normalized.endsWith("/src/data/stores.json") ||
-        normalized.endsWith("/src/data/top10.json")
+        normalized.endsWith("/src/data/top10.json") ||
+        normalized.endsWith("/src/data/top10-archive.json")
       ) {
         server.ws.send({ type: "full-reload" });
       }
