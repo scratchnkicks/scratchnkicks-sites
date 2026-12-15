@@ -14,6 +14,8 @@ function fail(message) {
 }
 
 const DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases.";
+const GA_ID = "G-R2KXCT1S3B";
+const GA_SENTENCE = "This site uses Google Analytics to understand visits in aggregate.";
 const pages = [
   "index.html",
   "shop.html",
@@ -125,6 +127,19 @@ const about = html.get("about.html") || "";
 if (!about.includes('id="disclosure"')) fail("about.html is missing #disclosure");
 if (!about.includes('id="contact"')) fail("about.html is missing #contact");
 if (!about.includes("mailto:luis@scratchnkicks.com")) fail("about.html is missing the mailto link");
+const privacyHeading = about.indexOf("<h3>Privacy</h3>");
+const affiliateHeading = about.indexOf("<h3>Affiliate disclosure</h3>");
+const gaSentenceAt = about.indexOf(GA_SENTENCE);
+if (affiliateHeading < 0 || privacyHeading < affiliateHeading || gaSentenceAt < privacyHeading) {
+  fail("about.html Google Analytics sentence must sit in the Privacy part of #disclosure");
+}
+if (!about.includes(`href="https://tools.google.com/dlpage/gaoptout"`)) {
+  fail("about.html privacy section is missing the Google Analytics opt-out link");
+}
+const affiliateBlock = about.slice(affiliateHeading, privacyHeading);
+if (!affiliateBlock.includes(DISCLOSURE) || affiliateBlock.includes("Google Analytics")) {
+  fail("about.html Amazon Associates disclosure must stay unchanged");
+}
 
 const work = html.get("work-with-me.html") || "";
 if (!work.includes('href="mailto:luis@scratchnkicks.com?subject=Brand%20Partnership"')) {
@@ -371,6 +386,42 @@ if (picksPage.includes("rating_seen") || picksPage.includes("rating_count")) {
   fail("picks page leaked rating fields from the weekly data");
 }
 
+function collectHtml(dir, prefix = "", skipSocial = false) {
+  if (!fs.existsSync(dir)) return [];
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      if (skipSocial && prefix === "" && entry.name === "social") continue;
+      found.push(...collectHtml(path.join(dir, entry.name), rel, skipSocial));
+    } else if (entry.isFile() && entry.name.endsWith(".html")) {
+      found.push(rel);
+    }
+  }
+  return found.sort();
+}
+
+const builtHtml = collectHtml(dist, "", true);
+if (!builtHtml.length) fail("No built HTML pages found in dist/");
+for (const page of pages) {
+  if (!builtHtml.includes(page)) fail(`${page} is missing from the built HTML pages`);
+}
+const gaTagged = [];
+for (const page of builtHtml) {
+  const source = html.get(page) ?? fs.readFileSync(path.join(dist, page), "utf8");
+  const headEnd = source.toLowerCase().indexOf("</head>");
+  const head = headEnd === -1 ? "" : source.slice(0, headEnd);
+  if (!head.includes(GA_ID) || !head.includes(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`)) {
+    fail(`${page} is missing ${GA_ID} in <head>`);
+    continue;
+  }
+  gaTagged.push(page);
+}
+for (const page of collectHtml(path.join(dist, "social"))) {
+  const source = fs.readFileSync(path.join(dist, "social", page), "utf8");
+  if (source.includes(GA_ID)) fail(`dist/social/${page} must not include ${GA_ID}`);
+}
+
 if (errors.length) {
   console.error(`\n${errors.length} check(s) failed:\n`);
   for (const error of errors) console.error(`- ${error}`);
@@ -378,3 +429,5 @@ if (errors.length) {
 }
 
 console.log(`Site check passed (${pages.length} pages, ${itemCount} gear picks).`);
+console.log(`GA4 ${GA_ID} is in the <head> of ${gaTagged.length} built HTML pages:`);
+for (const page of gaTagged) console.log(`- ${page}`);
