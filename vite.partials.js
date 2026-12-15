@@ -5,6 +5,7 @@ import { footerStores, homeStores, moreGear, shopStores } from "./src/render/fra
 import { renderTop10Archive, renderTop10Cards, renderTop10Head } from "./src/render/top10.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const GA_MEASUREMENT_ID = "G-R2KXCT1S3B";
 
 function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
@@ -44,6 +45,25 @@ function applyNav(html, page) {
     out = out.replaceAll(`{{CURRENT_${key}}}`, flag.current ? ' aria-current="page"' : "");
   }
   return out;
+}
+
+function skipAnalytics(ctx) {
+  const filename = String(ctx?.filename || "").split(path.sep).join("/");
+  const urlPath = String(ctx?.path || "");
+  return filename.includes("/public/social/") || urlPath === "/social" || urlPath.startsWith("/social/");
+}
+
+function injectAnalytics(html) {
+  if (html.includes(GA_MEASUREMENT_ID)) return html;
+  const snippet = read("src/partials/analytics.html").trim();
+  const indented = snippet
+    .split("\n")
+    .map((line) => `  ${line}`)
+    .join("\n");
+  if (!/<head(?:\s[^>]*)?>/i.test(html)) {
+    throw new Error("Cannot inject GA4: page is missing <head>");
+  }
+  return html.replace(/<head(?:\s[^>]*)?>/i, (open) => `${open}\n${indented}`);
 }
 
 function loadStores() {
@@ -93,6 +113,7 @@ export function partialsPlugin() {
             .replaceAll("<!--PARTIAL:TOP10_ARCHIVE-->", renderTop10Archive())
             .replaceAll("<!--PARTIAL:TOP10-->", renderTop10Cards());
         }
+        if (!skipAnalytics(ctx)) out = injectAnalytics(out);
         return out;
       },
     },
