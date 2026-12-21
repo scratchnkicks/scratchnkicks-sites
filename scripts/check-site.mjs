@@ -305,14 +305,14 @@ const heading = `Lou's Top 10 — updated ${weekly.updated}`;
 if (!picksPage.includes(heading) && !picksPage.includes(heading.replace("'", "&#39;"))) {
   fail("picks page is missing the Lou's Top 10 heading");
 }
-if (weekly.updated !== "Dec 14, 2026") fail("current Top 10 date should be Dec 14, 2026");
+if (weekly.updated !== "Dec 21, 2026") fail("current Top 10 date should be Dec 21, 2026");
 if (!picksPage.includes("denim care and reselling.")) {
   fail("picks page is missing the intro line");
 }
 if (!picksPage.includes("<title>Lou's Top 10 · Scratch N Kicks</title>")) {
   fail("picks page title is missing");
 }
-if (!picksPage.includes('name="description" content="Lou\'s Top 10, updated Dec 14, 2026.')) {
+if (!picksPage.includes('name="description" content="Lou\'s Top 10, updated Dec 21, 2026.')) {
   fail("picks page meta description is missing");
 }
 if (!picksPage.includes('class="nav-link is-active" href="../picks/" aria-current="page"')) {
@@ -347,10 +347,17 @@ if (!picksPage.includes('<details class="top10-week"')) fail("archive weeks shou
 if (/<details class="top10-week"[^>]*\sopen[\s>]/.test(picksPage)) {
   fail("archive weeks should start collapsed");
 }
+if (!archive.weeks.some((week) => week.title === "Week of Dec 14, 2026" && week.id === "2026-12-14")) {
+  fail("week of Dec 14, 2026 is missing from the archive");
+}
+if (!picksPage.includes("Week of Dec 14, 2026")) fail("archive summary is missing Week of Dec 14, 2026");
 if (!archive.weeks.some((week) => week.title === "Week of Dec 10, 2026" && week.id === "2026-12-10")) {
   fail("week of Dec 10, 2026 is missing from the archive");
 }
 if (!picksPage.includes("Week of Dec 10, 2026")) fail("archive summary is missing Week of Dec 10, 2026");
+if (archive.weeks[0]?.id !== "2026-12-14" || archive.weeks[1]?.id !== "2026-12-10") {
+  fail("archive weeks should list Week of Dec 14, 2026 first, then Week of Dec 10, 2026");
+}
 let cursor = -1;
 for (const pick of weekly.picks) {
   const url = amazonUrl(pick.asin);
