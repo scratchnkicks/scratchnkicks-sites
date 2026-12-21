@@ -1,6 +1,102 @@
 {
   "weeks": [
     {
+      "id": "2026-12-14",
+      "title": "Week of Dec 14, 2026",
+      "picks": [
+        {
+          "rank": 1,
+          "name": "Sneaker Freaker: The Ultimate Sneaker Book (TASCHEN)",
+          "asin": "3836572230",
+          "category": "Holiday gift picks",
+          "note": "672-page hardcover history of sneaker culture: the coffee-table gift every sneakerhead will actually read.",
+          "image": "01-sneaker-book.webp",
+          "alt": "Illustration of a white hardcover book with a line drawing of a sneaker on the cover, beside a white sneaker, on a glossy red pedestal against a black background."
+        },
+        {
+          "rank": 2,
+          "name": "ForceField Sneaker Crease Protectors",
+          "asin": "B00PKNWPZU",
+          "category": "Sneaker care & cleaning",
+          "note": "Soft foam toe-box inserts that help stop creases so your pairs keep their shape longer.",
+          "image": "02-crease-guards.webp",
+          "alt": "Illustration of a white sneaker on a red shelf with two white foam crease guards floating above the toe, against a black background."
+        },
+        {
+          "rank": 3,
+          "name": "Jason Markk Quick Wipes (30 pack)",
+          "asin": "B01CIHE65C",
+          "category": "Sneaker care & cleaning",
+          "note": "Individually wrapped, dual-texture wipes for on-the-go scuff and dirt touch-ups on leather and rubber.",
+          "image": "03-quick-wipes.webp",
+          "alt": "Illustration of silver wipe packets and a white textured wipe next to the toe of a white sneaker, on a glossy red block against a black background."
+        },
+        {
+          "rank": 4,
+          "name": "SONGMICS 10-Tier Metal Shoe Rack",
+          "asin": "B0DQP8LFVV",
+          "category": "Sneaker storage & display",
+          "note": "Holds about 40 pairs, splits into two 5-tier racks, and shelves set flat or angled to show off the rotation.",
+          "image": "04-shoe-rack.webp",
+          "alt": "Illustration of a black metal shoe rack filled with white, black, and red sneakers, standing on a red floor against a black background."
+        },
+        {
+          "rank": 5,
+          "name": "Conair Fabric Shaver and Lint Remover",
+          "asin": "B008I25368",
+          "category": "Denim & apparel care",
+          "note": "Shaves pills and fuzz off hoodies, sweaters and fleece so they look fresh again; great prep before listing.",
+          "image": "05-fabric-shaver.webp",
+          "alt": "Illustration of a white fabric shaver resting on a folded gray sweater with pilled fabric, on a glossy red surface against a black background."
+        },
+        {
+          "rank": 6,
+          "name": "HiLIFE Handheld Garment Steamer",
+          "asin": "B07HF3X6Y4",
+          "category": "Denim & apparel care",
+          "note": "Compact handheld steamer that knocks wrinkles out of tees, flannels and shirts in minutes; no ironing board.",
+          "image": "06-garment-steamer.webp",
+          "alt": "Illustration of a white handheld steamer sending steam toward a red and black plaid flannel shirt on a hanger, above a red surface."
+        },
+        {
+          "rank": 7,
+          "name": "Accuteck 86 lb Digital Shipping Scale",
+          "asin": "B016LL8AIU",
+          "category": "Shipping & reseller gear",
+          "note": "Weigh every package to the 0.1 oz before buying labels so you never overpay or underpay postage.",
+          "image": "07-shipping-scale.webp",
+          "alt": "Illustration of a black digital shipping scale with a black mailer on the platform, on a red surface beside a clear cube."
+        },
+        {
+          "rank": 8,
+          "name": "Mr. Pen Heavy Duty Packing Tape Gun (2 inch)",
+          "asin": "B07XD6GWGZ",
+          "category": "Shipping & reseller gear",
+          "note": "One-hand tape gun (comes with a roll) that makes sealing shoe boxes and shipping cartons fast.",
+          "image": "08-tape-gun.webp",
+          "alt": "Illustration of a red packing tape gun sealing a cardboard box, on a red surface against a black background."
+        },
+        {
+          "rank": 9,
+          "name": "Entchin Water-Resistant 4-Zipper Belt Bag",
+          "asin": "B079N8H878",
+          "category": "Streetwear accessories",
+          "note": "Wear it crossbody or at the waist: a clean black bag for phone, cards and keys; easy gift.",
+          "image": "09-belt-bag.webp",
+          "alt": "Illustration of a black multi-zipper belt bag hanging from a red hook, on a glossy red surface against a black background."
+        },
+        {
+          "rank": 10,
+          "name": "Nike Everyday Cushioned Crew Socks (3 pairs)",
+          "asin": "B07FKG4R1Z",
+          "category": "Streetwear accessories",
+          "note": "Classic cushioned crew socks that look right with every pair; the go-to stocking stuffer.",
+          "image": "10-crew-socks.webp",
+          "alt": "Illustration of folded gray, black, and white crew socks beside a pair of white socks and a red ribbon, on a red block against a black background."
+        }
+      ]
+    },
+    {
       "id": "2026-12-10",
       "title": "Week of Dec 10, 2026",
       "picks": [
