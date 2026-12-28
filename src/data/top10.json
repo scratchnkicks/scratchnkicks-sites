@@ -1,96 +1,96 @@
 {
-  "updated": "Dec 21, 2026",
+  "updated": "Dec 28, 2026",
   "intro": "Gear I'd recommend for sneaker care, storage, denim care and reselling.",
   "picks": [
     {
       "rank": 1,
-      "name": "RESHOEVN8R Sneaker Cleaning Kit (All Materials)",
-      "asin": "B0CTGGJ98X",
+      "name": "Boot Rescue All-Natural Cleaning Wipes (Pack of 15)",
+      "asin": "B01MY9NTQ9",
       "category": "Sneaker care & cleaning",
-      "note": "All-material cleaner and brush kit that lifts dirt off leather, suede, mesh, and canvas without harsh scrubbing.",
-      "image": "01-cleaning-kit.webp",
-      "alt": "Illustration of a clear pump bottle of cleaner on a translucent red acrylic block, two wooden brushes, and folded white towels, against a black background."
+      "note": "Resealable pack of wipes made to remove dirt and damaging winter salt stains from leather and suede shoes and boots.",
+      "image": "01-boot-wipes.webp",
+      "alt": "Illustration of an open white wipe pack with a textured wipe pulled out, beside tan suede boots with salt stains, on a glossy black surface with red acrylic cubes."
     },
     {
       "rank": 2,
-      "name": "Sof Sole Sneaker Balls Shoe Fresheners (6 Pack)",
-      "asin": "B00EUA5R9U",
+      "name": "Bick 4 Leather Conditioner & Cleaner (8 oz)",
+      "asin": "B001CS2Q4M",
       "category": "Sneaker care & cleaning",
-      "note": "Twist-to-activate odor-fighting balls that drop right into sneakers, gym bags, and lockers to keep pairs fresh.",
-      "image": "02-sneaker-balls.webp",
-      "alt": "Illustration of white and black sneaker freshener balls with triangle vents, one white ball sitting on a translucent red cube, against a black background."
+      "note": "Conditions and cleans leather boots without darkening them, keeping winter leather soft instead of drying and cracking.",
+      "image": "02-leather-conditioner.webp",
+      "alt": "Illustration of an open amber jar of cream conditioner with its black lid beside a folded white cloth, in front of a pair of dark brown leather boots, against a black background with red acrylic cubes."
     },
     {
       "rank": 3,
-      "name": "Clear Acrylic Floating Sneaker Wall Shelves (6 Pack)",
-      "asin": "B096LR8QVF",
+      "name": "Amazon Basics 24 Medium Mesh Pocket Over-the-Door Hanging Shoe Organizer",
+      "asin": "B07227PWVP",
       "category": "Sneaker storage & display",
-      "note": "Wall-mounted clear acrylic ledges that turn your favorite rotation into a clean floating sneaker wall.",
-      "image": "03-floating-shelves.webp",
-      "alt": "Illustration of three clear acrylic floating shelves with red underglow and a white sneaker on the middle shelf, against a black background."
+      "note": "24 mesh pockets that hang over the door, a space-saving way to organize the rotation for the new year.",
+      "image": "03-door-organizer.webp",
+      "alt": "Illustration of a gray mesh over-the-door shoe organizer hanging on a black door, filled with white, black, and red sneakers, against a black background with red acrylic cubes."
     },
     {
       "rank": 4,
-      "name": "Krone Kalpasmos Sneaker Travel Duffle Bag",
-      "asin": "B08FYD3Y6Q",
-      "category": "Seasonal gift picks",
-      "note": "Structured travel duffle with 3 adjustable dividers built to pack up to 4 pairs without crushing toe boxes.",
-      "image": "04-sneaker-duffle.webp",
-      "alt": "Illustration of an open black sneaker travel duffle with red trim and padded interior dividers, on a dark surface with a red glow."
+      "name": "Vacuum Storage Bags with Hand Pump (20 Combo)",
+      "asin": "B0973DGD8P",
+      "category": "Seasonal picks",
+      "note": "Space-saver bags with a hand pump that compress off-season clothes and bulky layers so the closet starts the year organized.",
+      "image": "04-vacuum-bags.webp",
+      "alt": "Illustration of a stack of clear vacuum storage bags holding red, black, and gray clothes, beside a black hand pump, on a glossy black surface with red acrylic cubes."
     },
     {
       "rank": 5,
-      "name": "Hard Shell Cap Carrier Travel Case (Holds 6 Caps)",
-      "asin": "B09NGKSW7X",
+      "name": "SIMARI Winter Touch Screen Gloves (Thermal Fleece Lined)",
+      "asin": "B07WSBWXLK",
       "category": "Streetwear accessories",
-      "note": "Crush-proof EVA travel case that keeps 6 fitteds or snapbacks shaped and clean in luggage or the closet.",
-      "image": "05-cap-carrier.webp",
-      "alt": "Illustration of a black hard-shell cap carrier with a red zipper and top handle, beside a translucent red cube, against a black background."
+      "note": "Thermal fleece-lined cold-weather gloves with touchscreen fingertips and a non-slip palm, so you can text without taking them off.",
+      "image": "05-touchscreen-gloves.webp",
+      "alt": "Illustration of a pair of black winter gloves with dotted grip palms and touchscreen fingertips, dusted with snow, on a glossy black surface with red acrylic cubes."
     },
     {
       "rank": 6,
-      "name": "Miscly Flat Replacement Sneaker Shoelaces",
-      "asin": "B0CJYC8PPV",
+      "name": "NovForth Fleece Neck Gaiter / Winter Neck Warmer",
+      "asin": "B07GHBF31F",
       "category": "Streetwear accessories",
-      "note": "Crisp flat replacement laces in multiple lengths and colorways—the easiest refresh for any pair in the rotation.",
-      "image": "06-flat-laces.webp",
-      "alt": "Illustration of coiled white, black, and red flat sneaker laces beside a translucent red acrylic block, against a black background."
+      "note": "Thick, windproof fleece neck gaiter that doubles as a face scarf on cold winter commutes.",
+      "image": "06-neck-gaiter.webp",
+      "alt": "Illustration of a thick black fleece neck gaiter standing upright, against a black background with red acrylic cubes and a red glow."
     },
     {
       "rank": 7,
-      "name": "Tide to Go Instant Stain Remover Pen (3 Count, Pack of 2)",
-      "asin": "B07K8YLNVK",
+      "name": "Soak Laundry Soap, No-Rinse (12 fl oz)",
+      "asin": "B00II57Q1U",
       "category": "Denim & apparel care",
-      "note": "Pocket-sized stain pens that lift coffee, food, and drink spots off hoodies and crisp tees before they set.",
-      "image": "07-stain-pen.webp",
-      "alt": "Illustration of a standing white stain pen with a red cap and a second pen lying on a black block with a red edge, against a black background."
+      "note": "Plant-derived no-rinse wash for hand-washing denim, knits and delicates without a full machine cycle.",
+      "image": "07-delicate-wash.webp",
+      "alt": "Illustration of a white pump bottle of wash beside a white basin and folded dark denim jeans, on a glossy black surface with red acrylic cubes."
     },
     {
       "rank": 8,
-      "name": "Amazon Basics Slim Velvet Non-Slip Hangers (50 Pack)",
-      "asin": "B00FXNABZS",
-      "category": "Denim & apparel care",
-      "note": "Slim non-slip velvet hangers that keep heavy hoodies, jackets, and tees from stretching or sliding to the floor.",
-      "image": "08-velvet-hangers.webp",
-      "alt": "Illustration of a stack of black velvet hangers with silver hooks resting on a translucent red acrylic block, against a black background."
+      "name": "Duck Brand Small Bubble Cushioning Wrap (12 in x 175 ft)",
+      "asin": "B083LGC771",
+      "category": "Shipping & reseller gear",
+      "note": "Perforated small-bubble wrap that cushions shoe boxes and fragile items so orders arrive in the same shape they shipped.",
+      "image": "08-bubble-wrap.webp",
+      "alt": "Illustration of a standing roll of clear bubble wrap with a sheet draped over a small cardboard box, on a glossy black surface with red acrylic cubes."
     },
     {
       "rank": 9,
-      "name": "Rollo 4x6 Direct Thermal Shipping Labels (500 Fanfold)",
-      "asin": "B01M9AR01Q",
+      "name": "PULUZ 12x12 Photo Studio Light Box with 6 Backdrops",
+      "asin": "B0774SB68C",
       "category": "Shipping & reseller gear",
-      "note": "Crisp fanfold 4x6 thermal labels that feed cleanly without curls so packing orders goes twice as fast.",
-      "image": "09-thermal-labels.webp",
-      "alt": "Illustration of a stack of blank white fanfold shipping labels on a translucent red acrylic block, against a black background."
+      "note": "Dimmable 12x12 inch shooting tent with 6 backdrops for clean, evenly lit listing photos of sneakers and apparel.",
+      "image": "09-photo-lightbox.webp",
+      "alt": "Illustration of a white photo studio light box with a white sneaker inside, beside rolled red and white backdrops, on a glossy black surface with red acrylic cubes."
     },
     {
       "rank": 10,
-      "name": "PEET Original Electric Shoe & Boot Dryer",
-      "asin": "B001COY7FM",
-      "category": "Seasonal gift picks",
-      "note": "Silent overnight electric dryer that pulls winter rain, snow, and sweat out of boots and kicks safely.",
-      "image": "10-shoe-dryer.webp",
-      "alt": "Illustration of a black electric shoe dryer with two tall tubes and a red glow at the base, beside a translucent red cube, against a black background."
+      "name": "JobSite Warm Feet Thermal Insoles (2 Pairs)",
+      "asin": "B07NBS94FP",
+      "category": "Seasonal picks",
+      "note": "Insulated thermal insoles that add warmth inside boots and sneakers on cold winter days.",
+      "image": "10-thermal-insoles.webp",
+      "alt": "Illustration of gray felt thermal insoles, one pair standing and one pair lying flat, beside black winter boots, on a glossy black surface with red acrylic cubes."
     }
   ]
 }

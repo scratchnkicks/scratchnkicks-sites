@@ -9,7 +9,7 @@
  * 2. Replace src/data/top10.json.
  *    Keep ranks 1–10 in order. Each pick needs name, asin, category, note,
  *    image, and alt (describe the illustration). Set "updated" to the
- *    visible date, e.g. "Dec 21, 2026". The heading becomes
+ *    visible date, e.g. "Dec 28, 2026". The heading becomes
  *    Lou's Top 10 — updated {updated}.
  *    An ASIN may be an ISBN-10. Use those 10 characters as-is in /dp/.
  * 3. Do not add prices, star ratings, review counts, or stock status.
